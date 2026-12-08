@@ -1,0 +1,19 @@
+name: Hello CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show info
+        run: |
+          echo "Hello CI"
+          ls -la
+          uname -a
